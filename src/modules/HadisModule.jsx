@@ -694,84 +694,187 @@ export default function HadisModule({
               const sc = rec.scores;
               const res = calcHadis(sc.a1, sc.a2, sc.a3, sc.b1, sc.b2, sc.b3, Number(localSet.kkm) || 75);
               return (
-                <div className="p-8 text-slate-900 text-xs">
-                  <div className="border-b-4 border-double border-emerald-900 pb-3.5 mb-5 flex items-center justify-between gap-4">
-                    <MadrasahLogo className="w-16 h-16 shrink-0" idSuffix="print-hadis" />
+                <div className="p-8 sm:p-10 text-slate-900 text-xs bg-white">
+                  {/* Kop Madrasah */}
+                  <div className="border-b-[3px] border-double border-[#0B4F32] pb-4 mb-6 flex items-center justify-between gap-4">
+                    <MadrasahLogo className="w-[68px] h-[68px] shrink-0" idSuffix="print-hadis" />
                     <div className="text-center flex-1">
-                      <p className="text-[11px] font-bold tracking-widest uppercase text-emerald-800">Yayasan Pendidikan Islam Darul Irfan</p>
-                      <h1 className="text-xl font-extrabold uppercase text-slate-900">Madrasah Tsanawiyah (MTs) Darul Irfan</h1>
-                      <p className="text-xs text-slate-600">Kota Serang, Provinsi Banten • Hadis Arbain an-Nawawi</p>
+                      <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#0B4F32]">
+                        Yayasan Pendidikan Islam Darul Irfan
+                      </p>
+                      <h1 className="text-[19px] font-extrabold tracking-tight uppercase text-slate-900 mt-0.5 leading-snug">
+                        Madrasah Tsanawiyah Darul Irfan
+                      </h1>
+                      <p className="text-[11px] font-medium text-slate-500 mt-0.5">
+                        Kota Serang, Provinsi Banten • Hadis Arbain an-Nawawi
+                      </p>
                     </div>
-                    <div className="w-14 h-14 rounded-full border-2 border-emerald-900 flex items-center justify-center shrink-0">
-                      <span className="font-arabic text-lg font-bold text-emerald-900">الحديث</span>
+                    <div className="w-[60px] h-[60px] rounded-2xl bg-[#F2FAF5] border-2 border-[#0B4F32]/80 flex items-center justify-center shrink-0">
+                      <span className="font-arabic text-xl font-bold text-[#0B4F32] leading-none">الحديث</span>
                     </div>
                   </div>
 
-                  <h2 className="text-center text-sm font-extrabold uppercase underline underline-offset-4 mb-4">
-                    LAPORAN HASIL UJIAN PRAKTIK HADIS ARBAIN
-                  </h2>
-
-                  <div className="grid grid-cols-2 gap-x-8 gap-y-1.5 mb-4 bg-slate-50 p-3.5 rounded-xl border border-slate-300">
-                    <div>Nama Siswa: <strong>{printStudent.nama}</strong></div>
-                    <div>Tahun Pelajaran: <strong>{localSet.tahun}</strong></div>
-                    <div>NIS Lokal: <strong>{printStudent.nis || '-'}</strong></div>
-                    <div>Fase / Semester: <strong>{localSet.semester}</strong></div>
-                    <div>Kelas: <strong>{printStudent.kelas}</strong></div>
-                    <div>Materi Uji: <strong>{rec.extra?.bab || 'Bab 1 – 7'}</strong></div>
+                  {/* Judul Dokumen */}
+                  <div className="text-center mb-5">
+                    <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-900">
+                      Laporan Hasil Ujian Praktik Hadis Arbain
+                    </h2>
+                    <div className="w-24 h-[2px] bg-[#0B4F32] mx-auto mt-1.5 rounded-full" />
                   </div>
 
-                  <table className="w-full border-collapse border border-slate-400 mb-4">
-                    <thead>
-                      <tr className="bg-emerald-900 text-white">
-                        <th className="border border-slate-400 py-2 px-2 text-center w-12">Bagian</th>
-                        <th className="border border-slate-400 py-2 px-3 text-left">Aspek yang Dinilai</th>
-                        <th className="border border-slate-400 py-2 px-2 text-center w-14">Bobot</th>
-                        <th className="border border-slate-400 py-2 px-2 text-center w-16">Skor</th>
-                        <th className="border border-slate-400 py-2 px-2 text-center w-20">Terbobot</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[
-                        ['A (Nyoret)', '1. Ketepatan makna kata', '25%', sc.a1, sc.a1 * 0.25],
-                        ['A (Nyoret)', '2. Ketepatan kedudukan kata dan susunan kalimat', '15%', sc.a2, sc.a2 * 0.15],
-                        ['A (Nyoret)', '3. Kerapian dan kejelasan tulisan', '10%', sc.a3, sc.a3 * 0.1],
-                        ['B (Artikan)', '1. Ketepatan terjemah ke bahasa Indonesia', '25%', sc.b1, sc.b1 * 0.25],
-                        ['B (Artikan)', '2. Ketepatan dan kelancaran baca (harakat)', '15%', sc.b2, sc.b2 * 0.15],
-                        ['B (Artikan)', '3. Penjelasan pesan dan hikmah hadis', '10%', sc.b3, sc.b3 * 0.1],
-                      ].map(([bag, asp, bobot, score, w], i) => (
-                        <tr key={i}>
-                          <td className="border border-slate-400 py-1.5 px-2 text-center font-bold">{bag}</td>
-                          <td className="border border-slate-400 py-1.5 px-3">{asp}</td>
-                          <td className="border border-slate-400 py-1.5 px-2 text-center">{bobot}</td>
-                          <td className="border border-slate-400 py-1.5 px-2 text-center font-semibold">{score}</td>
-                          <td className="border border-slate-400 py-1.5 px-2 text-center font-semibold">{w.toFixed(2)}</td>
+                  {/* Identitas Siswa — Rata Titik Dua */}
+                  <div className="grid grid-cols-2 gap-x-8 gap-y-2 mb-5 bg-[#F8FAF9] px-5 py-4 rounded-2xl border border-slate-200/90">
+                    <div className="grid grid-cols-[92px_10px_1fr] items-baseline">
+                      <span className="text-slate-500">Nama Siswa</span>
+                      <span className="text-slate-400">:</span>
+                      <span className="font-bold text-slate-900">{printStudent.nama}</span>
+                    </div>
+                    <div className="grid grid-cols-[100px_10px_1fr] items-baseline">
+                      <span className="text-slate-500">Tahun Pelajaran</span>
+                      <span className="text-slate-400">:</span>
+                      <span className="font-bold text-slate-900">{localSet.tahun}</span>
+                    </div>
+                    <div className="grid grid-cols-[92px_10px_1fr] items-baseline">
+                      <span className="text-slate-500">NIS Lokal</span>
+                      <span className="text-slate-400">:</span>
+                      <span className="font-semibold text-slate-800">{printStudent.nis || '-'}</span>
+                    </div>
+                    <div className="grid grid-cols-[100px_10px_1fr] items-baseline">
+                      <span className="text-slate-500">Semester</span>
+                      <span className="text-slate-400">:</span>
+                      <span className="font-semibold text-slate-800">{localSet.semester}</span>
+                    </div>
+                    <div className="grid grid-cols-[92px_10px_1fr] items-baseline">
+                      <span className="text-slate-500">Kelas / Rombel</span>
+                      <span className="text-slate-400">:</span>
+                      <span className="font-bold text-slate-900">{printStudent.kelas}</span>
+                    </div>
+                    <div className="grid grid-cols-[100px_10px_1fr] items-baseline">
+                      <span className="text-slate-500">Materi Uji</span>
+                      <span className="text-slate-400">:</span>
+                      <span className="font-semibold text-slate-800">{rec.extra?.bab || 'Bab 1 – 7'}</span>
+                    </div>
+                  </div>
+
+                  {/* Tabel Aspek Penilaian */}
+                  <div className="rounded-xl overflow-hidden border border-slate-300 mb-5">
+                    <table className="w-full border-collapse tabular-nums">
+                      <thead>
+                        <tr className="bg-[#0B4F32] text-white">
+                          <th className="py-2.5 px-2 text-center w-20 font-bold border-r border-emerald-800/60">Bagian</th>
+                          <th className="py-2.5 px-3 text-left font-bold border-r border-emerald-800/60">Aspek yang Dinilai</th>
+                          <th className="py-2.5 px-2 text-center w-14 font-bold border-r border-emerald-800/60">Bobot</th>
+                          <th className="py-2.5 px-2 text-center w-16 font-bold border-r border-emerald-800/60">Skor</th>
+                          <th className="py-2.5 px-2 text-center w-20 font-bold">Terbobot</th>
                         </tr>
-                      ))}
-                      <tr className="bg-slate-100 font-bold">
-                        <td colSpan="2" className="border border-slate-400 py-2 px-3 text-right uppercase">Jumlah Nilai Akhir Ujian Praktik</td>
-                        <td className="border border-slate-400 py-2 px-2 text-center">100%</td>
-                        <td className="border border-slate-400 py-2 px-2 text-center">-</td>
-                        <td className="border border-slate-400 py-2 px-2 text-center text-sm text-emerald-950">{res.finalScore.toFixed(2)}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-
-                  <div className="grid grid-cols-3 gap-3 mb-4 text-center">
-                    <div className="border border-slate-400 rounded-lg p-2"><p className="text-[10px] text-slate-500">KKM</p><p className="font-extrabold">{localSet.kkm}</p></div>
-                    <div className="border border-slate-400 rounded-lg p-2"><p className="text-[10px] text-slate-500">Predikat</p><p className="font-extrabold text-emerald-900">{res.fullPredikat}</p></div>
-                    <div className="border border-slate-400 rounded-lg p-2"><p className="text-[10px] text-slate-500">Status</p><p className={`font-extrabold ${res.isTuntas ? 'text-emerald-800' : 'text-rose-700'}`}>{res.statusText}</p></div>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200">
+                        {[
+                          ['A (Nyoret)', '1. Ketepatan makna kata', '25%', sc.a1, sc.a1 * 0.25],
+                          ['A (Nyoret)', '2. Ketepatan kedudukan kata dan susunan kalimat', '15%', sc.a2, sc.a2 * 0.15],
+                          ['A (Nyoret)', '3. Kerapian dan kejelasan tulisan', '10%', sc.a3, sc.a3 * 0.1],
+                          ['B (Artikan)', '1. Ketepatan terjemah ke bahasa Indonesia', '25%', sc.b1, sc.b1 * 0.25],
+                          ['B (Artikan)', '2. Ketepatan dan kelancaran baca (harakat)', '15%', sc.b2, sc.b2 * 0.15],
+                          ['B (Artikan)', '3. Penjelasan pesan dan hikmah hadis', '10%', sc.b3, sc.b3 * 0.1],
+                        ].map(([bag, asp, bobot, score, w], i) => (
+                          <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-slate-50/60'}>
+                            <td className="py-2 px-2 text-center font-bold text-slate-700 border-r border-slate-200">{bag}</td>
+                            <td className="py-2 px-3 text-slate-800 border-r border-slate-200">{asp}</td>
+                            <td className="py-2 px-2 text-center text-slate-600 border-r border-slate-200">{bobot}</td>
+                            <td className="py-2 px-2 text-center font-bold text-slate-800 border-r border-slate-200">{score}</td>
+                            <td className="py-2 px-2 text-center font-bold text-slate-900">{w.toFixed(2)}</td>
+                          </tr>
+                        ))}
+                        <tr className="bg-[#EDF7F1] border-t-2 border-[#0B4F32]/30">
+                          <td colSpan="2" className="py-2.5 px-3 text-right font-extrabold uppercase tracking-wide text-[#0B4F32] border-r border-emerald-200/80">
+                            Nilai Akhir Ujian Praktik
+                          </td>
+                          <td className="py-2.5 px-2 text-center font-bold text-slate-700 border-r border-emerald-200/80">100%</td>
+                          <td className="py-2.5 px-2 text-center text-slate-400 border-r border-emerald-200/80">—</td>
+                          <td className="py-2.5 px-2 text-center text-base font-extrabold text-[#0B4F32]">
+                            {res.finalScore.toFixed(2)}
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
                   </div>
 
-                  <div className="border border-slate-400 rounded-lg p-3 mb-6 leading-relaxed">
-                    <p className="font-bold text-emerald-900 mb-1">Deskripsi Capaian Kompetensi:</p>
-                    <p>{rec.deskripsi}</p>
+                  {/* 3 Kartu Ringkasan */}
+                  <div className="grid grid-cols-3 gap-3.5 mb-5 text-center">
+                    <div className="rounded-xl border border-slate-200 bg-[#F8FAF9] py-2.5 px-3">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">KKM Madrasah</p>
+                      <p className="font-extrabold text-base text-slate-900 mt-0.5 tabular-nums">{localSet.kkm}</p>
+                    </div>
+                    <div className="rounded-xl border border-emerald-200/80 bg-[#F2FAF5] py-2.5 px-3">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700/80">Predikat</p>
+                      <p className="font-extrabold text-base text-[#0B4F32] mt-0.5">{res.fullPredikat}</p>
+                    </div>
+                    <div
+                      className={`rounded-xl border py-2.5 px-3 ${
+                        res.isTuntas
+                          ? 'border-emerald-200 bg-emerald-50/80'
+                          : 'border-rose-200 bg-rose-50/70'
+                      }`}
+                    >
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Status Ketuntasan</p>
+                      <p
+                        className={`font-extrabold text-base mt-0.5 ${
+                          res.isTuntas ? 'text-emerald-800' : 'text-rose-700'
+                        }`}
+                      >
+                        {res.statusText}
+                      </p>
+                    </div>
                   </div>
 
-                  <p className="text-right mb-2">Serang, {formatIndonesianDate(localSet.tanggal)}</p>
-                  <div className="grid grid-cols-3 gap-4 text-center">
-                    <div><p className="mb-14">Mengetahui,<br />Orang Tua / Wali Siswa</p><p className="font-bold underline">( ................................ )</p></div>
-                    <div><p className="mb-14">Mengetahui,<br />Kepala MTs Darul Irfan</p><p className="font-bold underline">Hj. Nunung Nurlaelah, S.Ag</p><p className="text-[10px] text-slate-500">NIP. 197601102005012005</p></div>
-                    <div><p className="mb-14">Guru Mata Pelajaran<br />Hadis Arbain</p><p className="font-bold underline">{localSet.guru || 'Tufli, S.Pd.I'}</p></div>
+                  {/* Deskripsi Capaian */}
+                  <div className="rounded-xl border border-slate-200 border-l-4 border-l-[#0B4F32] bg-[#FAFDFB] px-4 py-3 mb-7">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#0B4F32] mb-1">
+                      Deskripsi Capaian Kompetensi
+                    </p>
+                    <p className="text-xs text-slate-700 leading-relaxed text-justify">
+                      {rec.deskripsi}
+                    </p>
+                  </div>
+
+                  {/* Blok Tanda Tangan */}
+                  <div className="grid grid-cols-3 gap-6 text-center text-xs pt-1">
+                    <div className="flex flex-col justify-between">
+                      <div>
+                        <p className="text-slate-500">Mengetahui,</p>
+                        <p className="font-semibold text-slate-800">Orang Tua / Wali Siswa</p>
+                      </div>
+                      <div className="mt-14">
+                        <p className="font-bold text-slate-800 underline underline-offset-4">
+                          ( .................................... )
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col justify-between">
+                      <div>
+                        <p className="text-slate-500">Mengetahui,</p>
+                        <p className="font-semibold text-slate-800">Kepala MTs Darul Irfan</p>
+                      </div>
+                      <div className="mt-14">
+                        <p className="font-bold text-slate-900 underline underline-offset-4">
+                          Hj. Nunung Nurlaelah, S.Ag
+                        </p>
+                        <p className="text-[10px] text-slate-500 mt-0.5">NIP. 197601102005012005</p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col justify-between">
+                      <div>
+                        <p className="text-slate-500">Serang, {formatIndonesianDate(localSet.tanggal)}</p>
+                        <p className="font-semibold text-slate-800">Guru Penguji Hadis Arbain</p>
+                      </div>
+                      <div className="mt-14">
+                        <p className="font-bold text-slate-900 underline underline-offset-4">
+                          {localSet.guru || 'Tufli, S.Pd.I'}
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               );
