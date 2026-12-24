@@ -785,13 +785,14 @@ export default function HadisModule({
                             <td className="py-2 px-2 text-center font-bold text-slate-900">{w.toFixed(2)}</td>
                           </tr>
                         ))}
-                        <tr className="bg-[#EDF7F1] border-t-2 border-[#0B4F32]/30">
-                          <td colSpan="2" className="py-2.5 px-3 text-right font-extrabold uppercase tracking-wide text-[#0B4F32] border-r border-emerald-200/80">
+                        <tr className="bg-[#EDF7F1]">
+                          <td colSpan="2" className="py-3 px-4 text-left font-extrabold uppercase tracking-wide text-[#0B4F32] border-t border-r border-emerald-200">
                             Nilai Akhir Ujian Praktik
                           </td>
-                          <td className="py-2.5 px-2 text-center font-bold text-slate-700 border-r border-emerald-200/80">100%</td>
-                          <td className="py-2.5 px-2 text-center text-slate-400 border-r border-emerald-200/80">—</td>
-                          <td className="py-2.5 px-2 text-center text-base font-extrabold text-[#0B4F32]">
+                          <td className="py-3 px-2 text-center font-bold text-slate-700 border-t border-r border-emerald-200">
+                            100%
+                          </td>
+                          <td colSpan="2" className="py-3 px-3 text-center text-base font-extrabold text-[#0B4F32] border-t border-emerald-200">
                             {res.finalScore.toFixed(2)}
                           </td>
                         </tr>
